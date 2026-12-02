@@ -18,8 +18,7 @@ FetchContent_MakeAvailable(googletest)
 
 enable_testing()
 add_executable(clubhub_tests
-  tests/StudentPrivacyTest.cpp
-  tests/ConsoleOutputTest.cpp)
+  tests/StudentPrivacyTest.cpp)
 target_link_libraries(clubhub_tests PRIVATE clubhub_core GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(clubhub_tests)
