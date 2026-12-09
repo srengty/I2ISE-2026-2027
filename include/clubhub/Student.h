@@ -1,5 +1,5 @@
 // include/clubhub/Student.h
-// SPDX-License-Identifier: TODO (Task 3)
+// SPDX-License-Identifier: MIT
 #pragma once
 
 #include <optional>
@@ -21,26 +21,35 @@ public:
     const std::optional<std::string>& phone() const noexcept {
         return phone_;
     }
+    const std::optional<std::string>& facultyAndYear() const noexcept {
+        return facultyAndYear_;
+    }
     bool remindersByEmail() const noexcept { return remindByEmail_; }
 
     // Consent is explicit, separate and can be withdrawn.
-    void giveSmsConsent(std::string phone);   // TODO: digits, '+', ' '
-    void withdrawSmsConsent() noexcept;       // TODO: erase the number
+    // giveSmsConsent throws std::invalid_argument if the number has
+    // anything other than digits, '+' or ' '.
+    void giveSmsConsent(std::string phone);
+    void withdrawSmsConsent() noexcept;
     void setEmailReminders(bool on) noexcept { remindByEmail_ = on; }
 
+    // Optional, shared only with consent, clearable at any time.
+    void setFacultyAndYear(std::string value);
+    void clearFacultyAndYear() noexcept { facultyAndYear_.reset(); }
+
     // Safe for logs: "Student{id=e2******7}", nothing else.
-    std::string redacted() const;             // TODO
+    std::string redacted() const;
 
 private:
     std::string id_;
     std::string name_;
     std::string email_;
-    std::optional<std::string> phone_;        // only with SMS consent
-    bool remindByEmail_ = false;              // opt-in: off by default
-    // TODO: add a member ONLY if it has a Keep row in the inventory
+    std::optional<std::string> phone_;           // only with SMS consent
+    std::optional<std::string> facultyAndYear_;  // only with consent
+    bool remindByEmail_ = false;                 // opt-in: off by default
 };
 
 // "e20990417" -> "e2******7"; 3 characters or fewer -> all '*'
-std::string maskId(std::string_view id);      // TODO
+std::string maskId(std::string_view id);
 
 }  // namespace clubhub
